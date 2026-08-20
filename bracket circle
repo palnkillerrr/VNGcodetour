@@ -1,0 +1,61 @@
+#include <bits/stdc++.h>
+using namespace std;
+#define fi first
+#define se second
+#define pb push_back
+#define int long long
+#define ii pair <int, int>
+#define el "\n"
+const int MAXN = 2e6 + 5;
+const int mod = 1e9 + 7;
+const int oo = 1e18;
+#define mo % mod
+string s;
+int n;
+int kmp[MAXN];
+
+void buildKMP(){
+    int lenS = s.length();
+    kmp[0] = 0;
+
+    for (int i = 1; i < lenS; i++){
+        int j = kmp[i - 1];
+
+        while (j > 0 && s[i] != s[j]){
+            j = kmp[j - 1];
+        }
+
+        if (s[i] == s[j]){
+            j++;
+        }
+        kmp[i] = j;
+    }
+}
+
+void solve(){
+    cin >> n >> s;
+
+    buildKMP();
+
+    int cnt = 0, cp = 0;
+    for (int i = 0; i < s.length(); i++){
+        if (s[i] == '(') cnt++;
+        else cnt--;
+        if (cnt == 0) cp++;
+    }
+
+    int m = 1;
+    int p = n - kmp[n - 1];
+    if (n % p == 0) m = n / p;
+
+    cout << cp / m << el;
+}
+
+signed main() {
+    ios_base::sync_with_stdio(0); cin.tie(0);
+    //int ntest; cin >> ntest;
+    //while (ntest--){
+        solve();
+    //}
+    return 0;
+}
